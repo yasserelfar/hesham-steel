@@ -1,0 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Manrope:wght@400;600;700;800&display=swap');
+
+:root {
+  --ink: #263f50;
+  --muted: #707781;
+  --accent: #f39a3c;
+  --blue: #168bb5;
+  --paper: #f5f7f9;
+  --line: #dfe5e9;
+  --white: #fff;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Cairo', sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { width: min(1160px, calc(100% - 40px)); margin: auto; }
+
+/* Navigation / brand */
+.nav {
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+}
+.brand { display: flex; align-items: center; direction: ltr; }
+.brandLogo { width: 76px; height: 76px; object-fit: contain; display: block; }
+.navlinks {
+  display: flex;
+  gap: 30px;
+  color: #4b515a;
+  font-size: 14px;
+  font-weight: 700;
+}
+.navlinks a { transition: color .2s ease; }
+.navlinks a:hover { color: var(--accent); }
+
+/* Hero: use a verified, relevant industrial meat-grinder photo in public */
+.hero {
+  position: relative;
+  min-height: 520px;
+  color: white;
+  background:
+    linear-gradient(100deg, rgba(26,45,59,.97), rgba(38,63,80,.78)),
+    url('/industrial-meat-grinder.jpg') center/cover no-repeat;
+  overflow: hidden;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: var(--accent);
+}
+.heroContent { position: relative; z-index: 1; padding: 82px 0; }
+.eyebrow, .mini, .sectionTitle > span {
+  font: 700 11px Manrope, sans-serif;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+.hero h1 {
+  font-size: clamp(48px, 8vw, 90px);
+  line-height: 1;
+  margin: 18px 0 10px;
+  font-weight: 900;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero h2 { font-size: 25px; margin: 0 0 18px; }
+.lead { color: #c5c9ce; font-size: 16px; }
+.primary {
+  display: inline-flex;
+  gap: 22px;
+  align-items: center;
+  background: var(--accent);
+  color: var(--ink);
+  padding: 13px 22px;
+  border-radius: 5px;
+  margin-top: 25px;
+  font-weight: 800;
+  transition: transform .2s ease, filter .2s ease;
+}
+.primary:hover { transform: translateY(-2px); filter: brightness(1.04); }
+.primary span { font-size: 20px; }
+.heroLabel {
+  position: absolute;
+  bottom: 30px;
+  left: 5%;
+  color: #ffffff70;
+  font: 700 11px Manrope, sans-serif;
+  letter-spacing: 3px;
+}
+
+/* General sections */
+.section { padding: 78px 0; }
+.sectionTitle { text-align: center; margin-bottom: 36px; }
+.sectionTitle h2 { font-size: 32px; margin: 9px 0; }
+.sectionTitle p { color: var(--muted); margin: 0; }
+.featureGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.feature {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px #151a2110;
+}
+.featureIcon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  background: #eaf4f8;
+  color: var(--blue);
+  font-size: 30px;
+  border-radius: 10px;
+}
+.feature h3 { margin: 18px 0 6px; }
+.feature p { color: var(--muted); margin: 0; font-size: 14px; }
+
+/* Contact phones */
+.contactBand {
+  background: #263f50;
+  color: white;
+  border-block: 1px solid #303f4a;
+}
+.contactGrid { display: grid; grid-template-columns: 1fr 1fr; }
+.contactGrid > div { padding: 28px 35px; text-align: center; }
+.contactGrid > div + div { border-right: 1px solid #ffffff25; }
+.contactGrid h3 { margin: 4px 0; font-size: 20px; }
+.contactGrid a { font: 800 25px Manrope, sans-serif; color: white; }
+.contactGrid a:hover { color: var(--accent); }
+.mini { color: var(--accent); }
+
+/* Facebook and Maps links */
+.socialGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.socialCard {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 25px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.socialCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px #263f5014;
+}
+.socialIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: white;
+  font: 900 30px Manrope, sans-serif;
+}
+.mapIcon { background: var(--accent); color: var(--ink); }
+.socialCard h3 { margin: 0 0 5px; }
+.socialCard p { margin: 0; font-size: 13px; color: var(--muted); }
+.socialArrow { margin-right: auto; font-size: 22px; color: var(--accent); }
+
+/* Payment cards */
+.paymentGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.payment {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 10px 30px #151a2109;
+}
+.paymentTop { display: flex; align-items: center; justify-content: space-between; }
+.paymentMark {
+  font: 900 18px Manrope, sans-serif;
+  color: var(--ink);
+  border: 1px solid #f3d3ad;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.paymentType { font: 700 10px Manrope, sans-serif; color: #a0a5ad; letter-spacing: 1px; }
+.payment h3 { margin: 17px 0 8px; font-size: 20px; }
+.account {
+  font: 800 clamp(16px, 2vw, 21px) Manrope, sans-serif;
+  white-space: nowrap;
+  letter-spacing: -.5px;
+}
+.copy {
+  border: 0;
+  background: var(--ink);
+  color: white;
+  border-radius: 6px;
+  padding: 11px 16px;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  width: 100%;
+  margin: 16px 0 12px;
+  transition: .2s;
+}
+.copy:hover { background: var(--accent); color: var(--ink); }
+.copy.copied { background: #168447; color: white; }
+.owner {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+.owner span { color: var(--muted); }
+.owner strong { font-weight: 800; }
+.note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 25px; }
+
+/* Footer */
+footer { background: #172b38; color: #c7cbd0; }
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 0;
+  font-size: 12px;
+}
+.brand.small .brandLogo { width: 58px; height: 58px; }
+
+/* Responsive */
+@media (max-width: 760px) {
+  .nav { height: 75px; }
+  .brandLogo { width: 62px; height: 62px; }
+  .navlinks { gap: 12px; font-size: 12px; }
+  .hero { min-height: 440px; }
+  .heroContent { padding: 65px 0; }
+  .hero h2 { font-size: 20px; }
+  .lead { font-size: 14px; }
+  .section { padding: 55px 0; }
+  .sectionTitle h2 { font-size: 27px; }
+  .featureGrid, .paymentGrid { grid-template-columns: 1fr; }
+  .feature { padding: 23px; }
+  .contactGrid > div { padding: 25px 8px; }
+  .contactGrid a { font-size: 18px; }
+  .account { font-size: 19px; }
+  .footer { flex-wrap: wrap; gap: 15px; }
+  .heroLabel { font-size: 9px; letter-spacing: 1px; }
+  .socialGrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 430px) {
+  .navlinks { gap: 8px; }
+  .navlinks a { font-size: 11px; }
+  .contactGrid a { font-size: 16px; }
+  .socialCard { padding: 18px; gap: 12px; }
+  .socialCard p { font-size: 12px; }
+}
