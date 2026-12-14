@@ -9,8 +9,8 @@ const payments = [
 ];
 
 // Replace these with the factory's real public URLs:
-const facebookUrl = "YOUR_FACEBOOK_PAGE_URL";
-const googleMapsUrl = "YOUR_GOOGLE_MAPS_URL";
+const facebookUrl = process.env.NEXT_PUBLIC_FACEBOOK_URL || "#";
+const googleMapsUrl = process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL || "#";
 
 function CopyButton({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);

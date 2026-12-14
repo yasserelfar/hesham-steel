@@ -45,7 +45,7 @@ button{font:inherit}
 
 /* section framework */
 .section{padding:88px 0}
-.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.sectionHead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
 .sectionEyebrow{font:800 11px Manrope,sans-serif;letter-spacing:2px;color:#b66b0e;margin:0 0 10px}
 .sectionHead h2{font-size:clamp(28px,3vw,40px);margin:0;line-height:1.3;color:var(--navy)}
 .sectionHead p{max-width:440px;margin:0;color:var(--muted);line-height:1.9;font-size:14px}
